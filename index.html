@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extreme Cyber Vault 3D</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Dynamic Glowing Toast Banner -->
+    <div class="toast" id="toast">
+        <span class="toast-icon">⚡</span>
+        <span id="toastText">PASSWORD COPIED TO CLIPBOARD</span>
+    </div>
+
+    <!-- Custom Laser Pointer -->
+    <div class="custom-cursor" id="cursorDot"></div>
+    <div class="custom-cursor-ring" id="cursorRing"></div>
+
+    <canvas id="bgCanvas"></canvas>
+    <div class="ambient-aura" id="aura"></div>
+
+    <div class="scene">
+        <div class="card-wrapper" id="cardWrapper">
+            <div class="auth-card">
+                
+                <!-- Header Section -->
+                <div class="card-header layer-3d" data-depth="30">
+                    <div class="top-meta">
+                        <div class="shield-container" id="shieldLock">
+                            <svg class="shield-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                <circle class="eye-tracker" id="lockPupil" cx="12" cy="11" r="3" fill="currentColor"/>
+                            </svg>
+                            <div class="pulse-ring"></div>
+                        </div>
+
+                        <span class="vault-tag">VAULT V3.0 • ENCRYPTED</span>
+                    </div>
+                    <h2>Master Vault Key</h2>
+                    <p>Enter or auto-generate a quantum-safe password</p>
+                </div>
+
+                <!-- Input Group -->
+                <div class="input-group layer-3d" data-depth="45">
+                    <input type="password" id="password" required placeholder=" " autocomplete="off">
+                    <label for="password">Enter Security Key</label>
+                    
+                    <div class="action-btns">
+                        <button class="icon-btn" id="genBtn" type="button" title="Auto-Generate Strong Key">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M15 4V2m0 2v2m0-2h2m-2 0h-2M8 9l-4 4 4 4m8-4l4-4-4 4M3 21l18-18"/>
+                            </svg>
+                        </button>
+
+                        <button class="icon-btn eye-btn" id="toggleEye" type="button" title="Toggle Visibility">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path class="eye-body" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle class="eye-pupil" cx="12" cy="12" r="3"/>
+                                <line class="eye-slash" id="eyeSlash" x1="3" y1="3" x2="21" y2="21"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Security Meter -->
+                <div class="meter-wrapper layer-3d" data-depth="25">
+                    <div class="meter-track">
+                        <div class="seg"><div class="seg-fill"></div></div>
+                        <div class="seg"><div class="seg-fill"></div></div>
+                        <div class="seg"><div class="seg-fill"></div></div>
+                        <div class="seg"><div class="seg-fill"></div></div>
+                    </div>
+                    <div class="status-row">
+                        <span class="status-title">STATUS: <strong id="statusText">EMPTY</strong></span>
+                        <span class="crack-time" id="crackTime">Crack Time: 0s</span>
+                    </div>
+                </div>
+
+                <!-- Requirement Badges -->
+                <div class="rules-grid layer-3d" data-depth="15">
+                    <div class="rule-card" data-rule="length">
+                        <div class="badge-check">✓</div>
+                        <span>8+ Characters</span>
+                    </div>
+                    <div class="rule-card" data-rule="number">
+                        <div class="badge-check">✓</div>
+                        <span>1+ Number</span>
+                    </div>
+                    <div class="rule-card" data-rule="symbol">
+                        <div class="badge-check">✓</div>
+                        <span>1+ Symbol</span>
+                    </div>
+                    <div class="rule-card" data-rule="upper">
+                        <div class="badge-check">✓</div>
+                        <span>1+ Uppercase</span>
+                    </div>
+                </div>
+
+                <!-- Dynamic Confirm Button -->
+                <div class="confirm-wrapper layer-3d" data-depth="20" id="confirmWrapper">
+                    <button class="confirm-btn" id="confirmBtn" type="button">
+                        <span>INITIALIZE VAULT</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
